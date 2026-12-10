@@ -1,0 +1,71 @@
+/* Estilo integrado: fondo liso, sin cajas ni bordes. Naranja = error o aviso; carbón = información */
+/* ESCALA: 1 = propuesta; 1.15 más grande, 0.9 más pequeño */
+:root { --esc: 1; }
+
+/* PALETAS: se eligen en setup/main.ts */
+.slidev-layout.p { padding:0; background:var(--bg); color:var(--fg); font-family:'Segoe UI Variable Display','Segoe UI',sans-serif; }
+[data-paleta=carbon] .slidev-layout.p { --bg:#ffffff; --fg:#222327; --suave:#4f5256; --beige:#dcdcdc; --apagado:#a8a8a8; --err:#d94e0f; --sobre-err:#ffffff; }
+[data-paleta=carbon] .slidev-layout.p.oscura { --bg:#222327; --fg:#ffffff; --suave:#dcdcdc; --beige:#4f5256; --err:#ff7a3d; --sobre-err:#222327; }
+[data-paleta=lima] .slidev-layout.p { --bg:#000000; --fg:#ffffff; --suave:#c9c9c9; --beige:#333333; --apagado:#707070; --err:#c6ff00; --sobre-err:#000000; }
+[data-paleta=lima] .slidev-layout.p.oscura { --bg:#ffffff; --fg:#000000; --suave:#333333; --beige:#c9c9c9; --err:#4a6000; --sobre-err:#ffffff; }
+[data-paleta=cobalto] .slidev-layout.p { --bg:#1400c3; --fg:#ffffff; --suave:#d6d1ff; --beige:#4a39d6; --apagado:#8d82e6; --err:#ffd60a; --sobre-err:#14121f; }
+[data-paleta=cobalto] .slidev-layout.p.oscura { --bg:#ffffff; --fg:#1400c3; --suave:#4a39d6; --beige:#d6d1ff; --err:#c2410c; --sobre-err:#ffffff; }
+[data-paleta=pino] .slidev-layout.p { --bg:#013e37; --fg:#ffefb3; --suave:#d3e0bd; --beige:#2c625a; --apagado:#6f958a; --err:#ff9a6c; --sobre-err:#013e37; }
+[data-paleta=pino] .slidev-layout.p.oscura { --bg:#ffefb3; --fg:#013e37; --suave:#2c625a; --beige:#d3e0bd; --err:#b03a0c; --sobre-err:#ffffff; }
+[data-paleta=lila] .slidev-layout.p { --bg:#e2d1ff; --fg:#1b0b3b; --suave:#3f2f63; --beige:#bfa6ee; --apagado:#8570b0; --err:#a80055; --sobre-err:#ffffff; }
+[data-paleta=lila] .slidev-layout.p.oscura { --bg:#1b0b3b; --fg:#e2d1ff; --suave:#bfa6ee; --beige:#3f2f63; --err:#ff7ab6; --sobre-err:#1b0b3b; }
+[data-paleta=vino] .slidev-layout.p { --bg:#560a22; --fg:#ffffff; --suave:#f1c9d3; --beige:#8a3350; --apagado:#b06b82; --err:#ffd60a; --sobre-err:#14121f; }
+[data-paleta=vino] .slidev-layout.p.oscura { --bg:#ffffff; --fg:#560a22; --suave:#8a3350; --beige:#f1c9d3; --err:#a8004a; --sobre-err:#ffffff; }
+
+/* Transiciones: lo compartido viaja o crece */
+::view-transition-group(*) { animation-duration:.9s; animation-timing-function:cubic-bezier(.65,0,.25,1); }
+::view-transition-old(*), ::view-transition-new(*) { animation-duration:.9s; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration:.3s; }
+::view-transition-old(*):only-child { animation-duration:.25s; }
+
+.slidev-layout.p h1 { position:absolute; z-index:2; left:70px; right:70px; top:40px; margin:0; font-size:34px; line-height:1.15; font-weight:700; letter-spacing:-.022em; }
+.slidev-layout.p h1 em, .p em { font-style:normal; color:var(--err); }
+
+.lienzo { position:absolute; inset:0; overflow:hidden; }
+.lienzo > svg { position:absolute; inset:0; width:100%; height:100%; }
+.lienzo svg text { fill:var(--fg); }
+.abs { position:absolute; }
+.centro { position:absolute; left:0; right:0; text-align:center; }
+.suave { color:var(--suave); }
+.mal { color:var(--err); }
+.tocar { cursor:pointer; user-select:none; }
+
+/* Qubit: el motivo que viaja por la presentación */
+.q { position:absolute; border-radius:50%; background:var(--fg); color:var(--bg); display:grid; place-items:center; font-weight:600; line-height:1;
+  transition:left .9s cubic-bezier(.65,0,.25,1), top .9s cubic-bezier(.65,0,.25,1), width .9s cubic-bezier(.65,0,.25,1), height .9s cubic-bezier(.65,0,.25,1), font-size .9s, opacity .5s, background .5s, color .5s; }
+.q.roto { background:var(--err); color:var(--sobre-err); animation:temblor .5s; }
+.q.espera { background:var(--beige); color:var(--fg); }
+/* Qubits que releva un dibujo de transicion: aparecen sin fundido */
+.q.oculta { transition:left .9s cubic-bezier(.65,0,.25,1), top .9s cubic-bezier(.65,0,.25,1), background .5s, color .5s; }
+
+.aparece { transition:opacity .6s, transform .6s; }
+.aparece.no { opacity:0; transform:translateY(12px); pointer-events:none; }
+.entra { animation:entra .45s both; }
+@keyframes entra { from { opacity:0; transform:translateY(12px); } }
+@keyframes temblor { 25% { transform:translateX(-10px); } 60% { transform:translateX(7px); } }
+
+/* Diapositivas de reserva (texto) */
+.slidev-layout.p.reserva { padding:130px 70px 40px; }
+.p.reserva p, .p.reserva li { font-size:22px; line-height:1.5; opacity:1; }
+.p.reserva div.mal { font-size:24px; font-weight:700; text-align:center; margin-top:22px; }
+.p.reserva table { font-size:22px; margin-bottom:18px; }
+.p.reserva td, .p.reserva th { padding:10px 14px !important; }
+
+/* Mientras dura una transicion dibujada, la diapositiva espera */
+.volando .oculta { opacity:0 !important; transition:none !important; animation:none !important; }
+
+/* Al exportar (PDF o imágenes) no hay movimiento */
+.quieto *, .quieto *::after { animation:none !important; transition:none !important; }
+
+/* E91: lo que releva a la division entra con fundido; la columna se tumba sin deformarse */
+.lienzo:not(.volando) > .oculta:not(.q):not(.entra) { transition:opacity .4s, transform .6s; }
+.q.oculta span { transition:opacity .4s; }
+.volando .q.oculta span { opacity:0; transition:none; }
+.volando .q.oculta { opacity:0 !important; }
+.tarde { animation:entra .45s .7s both; }
+.quieto .tarde { animation:none; }
