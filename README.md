@@ -14,12 +14,18 @@ El protocolo E91 (Ekert, 1991) usa pares de partículas entrelazadas para repart
 
 ## Presentación interactiva
 
-El PDF se puede ver directamente. Para la versión animada, con [Node.js](https://nodejs.org) instalado:
+El PDF se puede ver directamente. Para la versión animada:
+
+1. Instala [Node.js](https://nodejs.org) (versión LTS).
+2. En esta página, pulsa **Code → Download ZIP** y descomprime el archivo.
+3. Abre una terminal en la carpeta `presentacion` (en Windows: clic derecho dentro de la carpeta → **Abrir en Terminal**).
+4. Ejecuta estos comandos (`npm install` solo hace falta la primera vez y necesita internet):
 
 ```bash
-cd presentacion
 npm install
 npx slidev presentacion.md --open
 ```
+
+En PowerShell, si aparece que la ejecución de scripts está deshabilitada, usa `npm.cmd` y `npx.cmd`.
 
 La presentación es un apoyo visual y resume algunos puntos; el desarrollo completo está en el trabajo escrito.
